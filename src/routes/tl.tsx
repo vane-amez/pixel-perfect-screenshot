@@ -7,7 +7,11 @@ const TL_CONTACT = {
   name: "Team Leader del clan Van Rossum",
   channels: [
     { name: "Discord", detail: "Escríbele por el Discord del clan." },
-    { name: "Correo", detail: "Escríbele a su correo." },
+    {
+      name: "Correo",
+      detail: "Escríbele a su correo.",
+      email: "robinson.cortes@riwi.io",
+    },
     { name: "En persona", detail: "Háblale directamente durante el entrenamiento." },
   ],
 };
@@ -74,6 +78,14 @@ function SalidaTl() {
               >
                 <p className="font-semibold text-foreground">{channel.name}</p>
                 <p className="text-muted-foreground">{channel.detail}</p>
+                {channel.email ? (
+                  <a
+                    href={`mailto:${channel.email}`}
+                    className="mt-0.5 inline-block font-medium break-all text-primary underline underline-offset-2 hover:no-underline"
+                  >
+                    {channel.email}
+                  </a>
+                ) : null}
               </li>
             ))}
           </ul>
