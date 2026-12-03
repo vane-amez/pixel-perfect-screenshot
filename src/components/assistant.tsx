@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { FormEvent, ReactNode } from "react";
 
-import { classifyQuery } from "@/lib/classify";
+import { classifyQuery, matchTopic } from "@/lib/classify";
 
 export const buttonPrimary =
   "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-hidden";
@@ -65,7 +65,10 @@ export function QueryBar() {
     if (!q) return;
     event.currentTarget.reset();
     const kind = classifyQuery(q);
-    if (kind === "respuesta") void navigate({ to: "/respuesta" });
+    if (kind === "respuesta") {
+      const tema = matchTopic(q);
+      void navigate({ to: "/respuesta", search: tema ? { q, tema } : { q } });
+    }
     else if (kind === "fuera-de-alcance") void navigate({ to: "/fuera-de-alcance", search: { q } });
     else if (kind === "error") void navigate({ to: "/sin-dato", search: { q, estado: "error" } });
     else void navigate({ to: "/sin-dato", search: { q } });
