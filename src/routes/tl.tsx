@@ -7,7 +7,7 @@ const TL_CONTACT = {
   name: "Team Leader del clan Van Rossum",
   channels: [
     { name: "Discord", detail: "Escríbele por el Discord del clan." },
-    { name: "Moodle de Riwi", detail: "Déjale un mensaje desde Moodle." },
+    { name: "Correo", detail: "Escríbele a su correo." },
     { name: "En persona", detail: "Háblale directamente durante el entrenamiento." },
   ],
 };
