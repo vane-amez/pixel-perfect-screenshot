@@ -2,6 +2,7 @@ export type QueryKind = "respuesta" | "sin-dato" | "error" | "fuera-de-alcance";
 
 export const TOPIC_IDS = [
   "entrega",
+  "python",
   "javascript",
   "bootstrap",
   "tailwind",
@@ -19,6 +20,7 @@ const normalize = (text: string) =>
 
 // Specific training topics win over the generic delivery question.
 const topicPatterns: ReadonlyArray<readonly [TopicId, RegExp]> = [
+  ["python", /python/],
   ["bootstrap", /bootstrap/],
   ["tailwind", /tailwind/],
   ["postman", /postman/],

@@ -24,6 +24,7 @@ describe("classifyQuery", () => {
   });
 
   it.each([
+    ["¿Cuándo vimos Python?", "python"],
     ["¿Qué temas de JavaScript vemos y cuándo?", "javascript"],
     ["¿Cuándo vemos CSS con Bootstrap?", "bootstrap"],
     ["¿Cuándo empieza Tailwind?", "tailwind"],

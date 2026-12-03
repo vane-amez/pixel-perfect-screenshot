@@ -13,6 +13,15 @@ export const answers: Record<TopicId, Answer> = {
     ],
     source: "Fuente: Calendario Moodle · Actualizado por TL",
   },
+  python: {
+    question: "¿Cuándo vimos Python?",
+    bullets: [
+      "Python se vio del lunes 23 al viernes 27 de noviembre.",
+      "Temas: variables, condicionales, ciclos, funciones y listas.",
+      "Entrega: programa de consola, viernes 27 de noviembre a las 6:00 p. m. por Moodle (ya cerrada).",
+    ],
+    source: "Fuente: Cronograma de los TL · Actualizado el 30 de noviembre",
+  },
   bootstrap: {
     question: "¿Cuándo vemos CSS con Bootstrap?",
     bullets: [
