@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Each state of the prototype flow is its own route file, linked with `<Link>`; the header, test-flow bar and limits banner live in `src/components/app-shell.tsx`, rendered from `__root.tsx`. Why: other teams must reach every state by URL and the banner and TL button must show everywhere.
+- Which state a typed question leads to is decided only in `src/lib/classify.ts` (tested in `src/test/classify.test.ts`). Why: one place for the scope rule.

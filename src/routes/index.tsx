@@ -1,23 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { AssistantMessage, Conversation, QueryBar, StepHeading } from "@/components/assistant";
+import { pageHead } from "@/lib/page-head";
+
 export const Route = createFileRoute("/")({
+  head: () =>
+    pageHead(
+      "Probar Asistente",
+      "Haz una consulta al asistente de conocimiento del clan Van Rossum y recorre el flujo de prueba.",
+    ),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <>
+      <StepHeading
+        step="Paso 1 · Probar Asistente"
+        title="¿Qué necesitas saber del clan?"
+        hint="Escribe tu pregunta o usa una consulta rápida. Cada una lleva a un estado distinto del prototipo."
       />
-    </div>
+      <Conversation>
+        <AssistantMessage>
+          <p>
+            Hola, coder. Puedo ayudarte con temas, entregas y avisos del clan Van Rossum usando lo
+            que publican los TL y Moodle.
+          </p>
+        </AssistantMessage>
+      </Conversation>
+      <QueryBar />
+    </>
   );
 }

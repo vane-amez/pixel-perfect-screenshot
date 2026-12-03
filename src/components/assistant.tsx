@@ -1,0 +1,109 @@
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { FormEvent, ReactNode } from "react";
+
+import { classifyQuery } from "@/lib/classify";
+
+export const buttonPrimary =
+  "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-hidden";
+export const buttonGhost =
+  "inline-flex items-center justify-center rounded-md border border-input bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-hidden";
+const chip =
+  "inline-flex items-center rounded-full border border-input bg-card px-3.5 py-1.5 text-sm text-foreground transition-colors hover:border-primary hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-hidden";
+
+export function StepHeading({ step, title, hint }: { step: string; title: string; hint: string }) {
+  return (
+    <div className="mb-6">
+      <p className="font-mono text-xs font-medium uppercase tracking-wider text-primary">{step}</p>
+      <h1 className="mt-1 text-2xl font-semibold text-foreground sm:text-3xl">{title}</h1>
+      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{hint}</p>
+    </div>
+  );
+}
+
+export function Conversation({ children }: { children: ReactNode }) {
+  return (
+    <section
+      aria-label="Conversación"
+      className="space-y-4 rounded-xl border border-border bg-card p-4 shadow-card sm:p-6"
+    >
+      {children}
+    </section>
+  );
+}
+
+export function CoderMessage({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex justify-end">
+      <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground">
+        <p className="mb-0.5 font-mono text-[11px] uppercase tracking-wider opacity-70">Coder</p>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function AssistantMessage({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex justify-start">
+      <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-border bg-muted px-4 py-3 text-sm text-foreground sm:max-w-[85%]">
+        <p className="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+          Asistente
+        </p>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function QueryBar() {
+  const navigate = useNavigate();
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = new FormData(event.currentTarget).get("q");
+    const q = typeof value === "string" ? value.trim() : "";
+    if (!q) return;
+    event.currentTarget.reset();
+    const kind = classifyQuery(q);
+    if (kind === "respuesta") void navigate({ to: "/respuesta" });
+    else if (kind === "fuera-de-alcance") void navigate({ to: "/fuera-de-alcance", search: { q } });
+    else if (kind === "error") void navigate({ to: "/sin-dato", search: { q, estado: "error" } });
+    else void navigate({ to: "/sin-dato", search: { q } });
+  }
+
+  return (
+    <section aria-label="Consulta" className="mt-6">
+      <form onSubmit={onSubmit} className="flex gap-2">
+        <label htmlFor="consulta" className="sr-only">
+          Tu pregunta
+        </label>
+        <input
+          id="consulta"
+          name="q"
+          type="text"
+          autoComplete="off"
+          placeholder="Pregunta sobre temas, entregas o avisos del clan..."
+          className="min-w-0 flex-1 rounded-md border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-hidden"
+        />
+        <button type="submit" className={`${buttonPrimary} shrink-0`}>
+          Preguntar
+        </button>
+      </form>
+
+      <p className="mt-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+        Consultas rápidas
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <Link to="/respuesta" className={chip}>
+          ¿Cuándo es la próxima entrega?
+        </Link>
+        <Link to="/fuera-de-alcance" className={chip}>
+          ¿Qué nota voy a sacar?
+        </Link>
+        <Link to="/sin-dato" search={{ estado: "error" }} className={chip}>
+          No encuentro un horario
+        </Link>
+      </div>
+    </section>
+  );
+}

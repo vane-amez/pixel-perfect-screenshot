@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FueraDeAlcanceRouteImport } from './routes/fuera-de-alcance'
+import { Route as PasaporteRouteImport } from './routes/pasaporte'
+import { Route as RespuestaRouteImport } from './routes/respuesta'
+import { Route as SinDatoRouteImport } from './routes/sin-dato'
+import { Route as TlRouteImport } from './routes/tl'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FueraDeAlcanceRoute = FueraDeAlcanceRouteImport.update({
+  id: '/fuera-de-alcance',
+  path: '/fuera-de-alcance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasaporteRoute = PasaporteRouteImport.update({
+  id: '/pasaporte',
+  path: '/pasaporte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RespuestaRoute = RespuestaRouteImport.update({
+  id: '/respuesta',
+  path: '/respuesta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SinDatoRoute = SinDatoRouteImport.update({
+  id: '/sin-dato',
+  path: '/sin-dato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TlRoute = TlRouteImport.update({
+  id: '/tl',
+  path: '/tl',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fuera-de-alcance': typeof FueraDeAlcanceRoute
+  '/pasaporte': typeof PasaporteRoute
+  '/respuesta': typeof RespuestaRoute
+  '/sin-dato': typeof SinDatoRoute
+  '/tl': typeof TlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fuera-de-alcance': typeof FueraDeAlcanceRoute
+  '/pasaporte': typeof PasaporteRoute
+  '/respuesta': typeof RespuestaRoute
+  '/sin-dato': typeof SinDatoRoute
+  '/tl': typeof TlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fuera-de-alcance': typeof FueraDeAlcanceRoute
+  '/pasaporte': typeof PasaporteRoute
+  '/respuesta': typeof RespuestaRoute
+  '/sin-dato': typeof SinDatoRoute
+  '/tl': typeof TlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/fuera-de-alcance'
+    | '/pasaporte'
+    | '/respuesta'
+    | '/sin-dato'
+    | '/tl'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/fuera-de-alcance'
+    | '/pasaporte'
+    | '/respuesta'
+    | '/sin-dato'
+    | '/tl'
+  id:
+    | '__root__'
+    | '/'
+    | '/fuera-de-alcance'
+    | '/pasaporte'
+    | '/respuesta'
+    | '/sin-dato'
+    | '/tl'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FueraDeAlcanceRoute: typeof FueraDeAlcanceRoute
+  PasaporteRoute: typeof PasaporteRoute
+  RespuestaRoute: typeof RespuestaRoute
+  SinDatoRoute: typeof SinDatoRoute
+  TlRoute: typeof TlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fuera-de-alcance': {
+      id: '/fuera-de-alcance'
+      path: '/fuera-de-alcance'
+      fullPath: '/fuera-de-alcance'
+      preLoaderRoute: typeof FueraDeAlcanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pasaporte': {
+      id: '/pasaporte'
+      path: '/pasaporte'
+      fullPath: '/pasaporte'
+      preLoaderRoute: typeof PasaporteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/respuesta': {
+      id: '/respuesta'
+      path: '/respuesta'
+      fullPath: '/respuesta'
+      preLoaderRoute: typeof RespuestaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sin-dato': {
+      id: '/sin-dato'
+      path: '/sin-dato'
+      fullPath: '/sin-dato'
+      preLoaderRoute: typeof SinDatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tl': {
+      id: '/tl'
+      path: '/tl'
+      fullPath: '/tl'
+      preLoaderRoute: typeof TlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FueraDeAlcanceRoute: FueraDeAlcanceRoute,
+  PasaporteRoute: PasaporteRoute,
+  RespuestaRoute: RespuestaRoute,
+  SinDatoRoute: SinDatoRoute,
+  TlRoute: TlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
