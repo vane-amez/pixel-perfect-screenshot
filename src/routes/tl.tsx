@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { buttonGhost, buttonPrimary, StepHeading } from "@/components/assistant";
+import { buttonGhost, StepHeading } from "@/components/assistant";
 import { pageHead, readText } from "@/lib/page-head";
 
-// Provisional contact: replace with the clan's real TL channel.
 const TL_CONTACT = {
   name: "Team Leader del clan Van Rossum",
-  channel: "Canal #van-rossum-tl",
-  href: "mailto:tl.vanrossum@example.com",
-  hours: "Lunes a viernes, en horario de clase",
+  channels: [
+    { name: "Discord", detail: "Escríbele por el Discord del clan." },
+    { name: "Moodle de Riwi", detail: "Déjale un mensaje desde Moodle." },
+    { name: "En persona", detail: "Háblale directamente durante el entrenamiento." },
+  ],
 };
 
 export const Route = createFileRoute("/tl")({
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/tl")({
   head: () =>
     pageHead(
       "Salida al TL",
-      "Derivación a una persona: resumen de la duda del coder y canal de contacto del Team Leader.",
+      "Derivación a una persona: resumen de la duda del coder y canales para contactar al Team Leader.",
     ),
   component: SalidaTl,
 });
@@ -65,11 +66,17 @@ function SalidaTl() {
             Contacto del Team Leader
           </h2>
           <p className="mt-3 text-base font-medium text-foreground">{TL_CONTACT.name}</p>
-          <p className="mt-1 text-sm text-foreground">{TL_CONTACT.channel}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{TL_CONTACT.hours}</p>
-          <a href={TL_CONTACT.href} className={`${buttonPrimary} mt-4`}>
-            Escribir al TL
-          </a>
+          <ul className="mt-3 space-y-2">
+            {TL_CONTACT.channels.map((channel) => (
+              <li
+                key={channel.name}
+                className="rounded-lg border-l-4 border-accent bg-muted px-4 py-2.5 text-sm"
+              >
+                <p className="font-semibold text-foreground">{channel.name}</p>
+                <p className="text-muted-foreground">{channel.detail}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
 
