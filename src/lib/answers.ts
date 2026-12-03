@@ -7,9 +7,9 @@ export const answers: Record<TopicId, Answer> = {
   entrega: {
     question: "¿Cuándo es la próxima entrega?",
     bullets: [
-      "La próxima entrega es el viernes 11 de diciembre a las 6:00 p. m.",
-      "Es el proyecto integrador del módulo de Python.",
-      'Se sube por Moodle, en la tarea "Entrega semana 4".',
+      "La próxima entrega es el viernes 4 de diciembre a las 6:00 p. m.",
+      "Es la landing responsiva de la semana de CSS con Bootstrap.",
+      'Se sube por Moodle, en la tarea "Entrega Bootstrap".',
     ],
     source: "Fuente: Calendario Moodle · Actualizado por TL",
   },
