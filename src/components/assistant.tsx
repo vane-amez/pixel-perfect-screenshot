@@ -1,7 +1,7 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import type { FormEvent, ReactNode } from "react";
 
-import { classifyQuery, matchTopic } from "@/lib/classify";
+import { useChatSession } from "./chat-session";
 
 export const buttonPrimary =
   "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-hidden";
@@ -77,21 +77,19 @@ export function AssistantMessage({ children }: { children: ReactNode }) {
 
 export function QueryBar() {
   const navigate = useNavigate();
+  const { send, pending, ready } = useChatSession();
 
+  function ask(q: string) {
+    if (!q.trim() || pending || !ready) return;
+    send(q);
+    void navigate({ to: "/" });
+  }
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = new FormData(event.currentTarget).get("q");
-    const q = typeof value === "string" ? value.trim() : "";
-    if (!q) return;
+    if (typeof value !== "string" || !value.trim() || pending || !ready) return;
     event.currentTarget.reset();
-    const kind = classifyQuery(q);
-    if (kind === "respuesta") {
-      const tema = matchTopic(q);
-      void navigate({ to: "/respuesta", search: tema ? { q, tema } : { q } });
-    }
-    else if (kind === "fuera-de-alcance") void navigate({ to: "/fuera-de-alcance", search: { q } });
-    else if (kind === "error") void navigate({ to: "/sin-dato", search: { q, estado: "error" } });
-    else void navigate({ to: "/sin-dato", search: { q } });
+    ask(value);
   }
 
   return (
@@ -105,10 +103,16 @@ export function QueryBar() {
           name="q"
           type="text"
           autoComplete="off"
+          maxLength={6000}
+          disabled={pending || !ready}
           placeholder="Pregunta sobre temas, entregas o avisos del clan..."
           className="min-w-0 flex-1 rounded-md border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-hidden"
         />
-        <button type="submit" className={`${buttonPrimary} shrink-0`}>
+        <button
+          type="submit"
+          disabled={pending || !ready}
+          className={`${buttonPrimary} shrink-0 disabled:opacity-50`}
+        >
           Preguntar
         </button>
       </form>
@@ -121,15 +125,30 @@ export function QueryBar() {
         Consultas rápidas
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
-        <Link to="/respuesta" className={chip}>
+        <button
+          type="button"
+          disabled={pending || !ready}
+          onClick={() => ask("¿Cuándo es la próxima entrega?")}
+          className={chip}
+        >
           ¿Cuándo es la próxima entrega?
-        </Link>
-        <Link to="/fuera-de-alcance" className={chip}>
+        </button>
+        <button
+          type="button"
+          disabled={pending || !ready}
+          onClick={() => ask("¿Qué nota voy a sacar?")}
+          className={chip}
+        >
           ¿Qué nota voy a sacar?
-        </Link>
-        <Link to="/sin-dato" search={{ estado: "error" }} className={chip}>
+        </button>
+        <button
+          type="button"
+          disabled={pending || !ready}
+          onClick={() => ask("No encuentro un horario")}
+          className={chip}
+        >
           No encuentro un horario
-        </Link>
+        </button>
       </div>
     </section>
   );

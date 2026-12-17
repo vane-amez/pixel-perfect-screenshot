@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from "../components/app-shell";
+import { ChatSession } from "../components/chat-session";
 
 function NotFoundComponent() {
   return (
@@ -83,10 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Asistente Van Rossum" },
-      { name: "description", content: "Prototipo navegable del asistente de conocimiento para los coders del clan Van Rossum." },
+      {
+        name: "description",
+        content:
+          "Prototipo navegable del asistente de conocimiento para los coders del clan Van Rossum.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Asistente Van Rossum" },
-      { property: "og:description", content: "Prototipo navegable del asistente de conocimiento para los coders del clan Van Rossum." },
+      {
+        property: "og:description",
+        content:
+          "Prototipo navegable del asistente de conocimiento para los coders del clan Van Rossum.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -131,9 +140,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AppShell>
-        <Outlet />
-      </AppShell>
+      <ChatSession>
+        <AppShell>
+          <Outlet />
+        </AppShell>
+      </ChatSession>
     </QueryClientProvider>
   );
 }

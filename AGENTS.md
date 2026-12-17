@@ -32,5 +32,6 @@ use the editor.
 ## Project rules
 
 - Each state of the prototype flow is its own route file, linked with `<Link>`; the header, test-flow bar and limits banner live in `src/components/app-shell.tsx`, rendered from `__root.tsx`. Why: other teams must reach every state by URL and the banner and TL button must show everywhere.
-- Which state a typed question leads to is decided only in `src/lib/classify.ts` (tested in `src/test/classify.test.ts`). Why: one place for the scope rule.
+- Live chat uses `ChatSession` with browser-only history and a server function calling OpenRouter with the user-owned secret; redaction runs before RPC and again server-side. Why: conversations remain isolated and credentials never reach the browser.
+- `src/lib/classify.ts` remains the classifier for prototype examples, not the real model chat. Why: demo states stay reachable independently of the live conversation.
 - Sourced answers live in `src/lib/answers.ts`, keyed by the `TopicId` that `matchTopic` in `src/lib/classify.ts` returns; `/respuesta` picks one through the `tema` search param. Why: adding a topic is one pattern plus one entry, and every answer stays reachable by URL.
