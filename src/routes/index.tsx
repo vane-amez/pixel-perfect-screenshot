@@ -16,9 +16,10 @@ function Index() {
   return (
     <>
       <StepHeading
-        step="Paso 1 · Probar Asistente"
+        step="Paso 1 · Vacío / Consulta"
         title="¿Qué necesitas saber del clan?"
         hint="Escribe tu pregunta o usa una consulta rápida. Cada una lleva a un estado distinto del prototipo."
+        notice="Estás hablando con un asistente de inteligencia artificial. Puede equivocarse."
       />
       <Conversation>
         <AssistantMessage>

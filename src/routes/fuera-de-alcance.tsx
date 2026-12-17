@@ -32,7 +32,7 @@ function FueraDeAlcance() {
   return (
     <>
       <StepHeading
-        step="Paso 4 · Fuera de alcance"
+        step="Paso 5 · Fuera de alcance"
         title="Esto lo decide el TL, no el asistente"
         hint="El asistente rechaza con amabilidad lo que implica una decisión, una calificación o una prórroga."
       />

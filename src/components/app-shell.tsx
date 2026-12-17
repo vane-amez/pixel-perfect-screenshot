@@ -2,12 +2,12 @@ import { Link, useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 const steps = [
-  { to: "/", label: "1. Consulta" },
-  { to: "/respuesta", label: "2. Respuesta y fuente" },
-  { to: "/sin-dato", label: "3. Sin dato / Error" },
-  { to: "/fuera-de-alcance", label: "4. Fuera de alcance" },
-  { to: "/tl", label: "5. Salida al TL" },
-  { to: "/pasaporte", label: "6. Pasaporte" },
+  { to: "/", label: "1. Vacío / Consulta" },
+  { to: "/cargando", label: "2. Cargando" },
+  { to: "/respuesta", label: "3. Respuesta y fuente" },
+  { to: "/sin-dato", label: "4. Sin dato / Error" },
+  { to: "/fuera-de-alcance", label: "5. Fuera de alcance" },
+  { to: "/tl", label: "6. Salida al TL" },
 ] as const;
 
 export const LIMITS_NOTICE =

@@ -41,7 +41,7 @@ function SinDato() {
   return (
     <>
       <StepHeading
-        step="Paso 3 · Sin dato / Error"
+        step="Paso 4 · Sin dato / Error"
         title="Cuando no hay respuesta"
         hint="Dos estados distintos: el asistente no tiene el dato, o no logró consultar las fuentes."
       />
@@ -77,17 +77,14 @@ function SinDato() {
               Error de conexión
             </p>
             <h2 className="mt-1 text-lg font-semibold text-foreground">
-              No pudimos conectar con las fuentes del clan
+              No pude responder ahora. Intenta de nuevo.
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              No es tu culpa ni la de tu pregunta. Intenta de nuevo en un momento o escríbele al TL.
-            </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/sin-dato" search={q ? { q } : {}} className={buttonPrimary}>
+              <Link to="/cargando" search={{ q: question }} className={buttonPrimary}>
                 Reintentar
               </Link>
               <Link to="/tl" search={{ duda: question }} className={buttonGhost}>
-                Consultar con el TL
+                Hablar con el TL
               </Link>
             </div>
           </div>

@@ -7,11 +7,11 @@ export const answers: Record<TopicId, Answer> = {
   entrega: {
     question: "¿Cuándo es la próxima entrega?",
     bullets: [
-      "La próxima entrega es el viernes 4 de diciembre a las 6:00 p. m.",
-      "Es la landing responsiva de la semana de CSS con Bootstrap.",
-      'Se sube por Moodle, en la tarea "Entrega Bootstrap".',
+      "La próxima entrega es el viernes 18 de diciembre a las 11:59 p. m.",
+      "Es la lista de tareas interactiva de la semana de JavaScript.",
+      'Se sube por Moodle, en la tarea "Entrega JavaScript".',
     ],
-    source: "Fuente: Calendario Moodle · Actualizado por TL",
+    source: "Fuente: Calendario de Moodle · Información del TL",
   },
   python: {
     question: "¿Cuándo vimos Python?",
@@ -45,7 +45,7 @@ export const answers: Record<TopicId, Answer> = {
     bullets: [
       "JavaScript se ve del lunes 14 al viernes 18 de diciembre.",
       "Temas: variables, funciones, arreglos, objetos y manejo del DOM.",
-      "Entrega: lista de tareas interactiva, viernes 18 de diciembre a las 6:00 p. m. por Moodle.",
+      "Entrega: lista de tareas interactiva, viernes 18 de diciembre a las 11:59 p. m. por Moodle.",
     ],
     source: "Fuente: Cronograma de los TL · Actualizado el 30 de noviembre",
   },

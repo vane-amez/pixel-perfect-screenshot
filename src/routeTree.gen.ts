@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CargandoRouteImport } from './routes/cargando'
 import { Route as FueraDeAlcanceRouteImport } from './routes/fuera-de-alcance'
 import { Route as PasaporteRouteImport } from './routes/pasaporte'
 import { Route as RespuestaRouteImport } from './routes/respuesta'
@@ -19,6 +20,11 @@ import { Route as TlRouteImport } from './routes/tl'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CargandoRoute = CargandoRouteImport.update({
+  id: '/cargando',
+  path: '/cargando',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FueraDeAlcanceRoute = FueraDeAlcanceRouteImport.update({
@@ -49,6 +55,7 @@ const TlRoute = TlRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cargando': typeof CargandoRoute
   '/fuera-de-alcance': typeof FueraDeAlcanceRoute
   '/pasaporte': typeof PasaporteRoute
   '/respuesta': typeof RespuestaRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cargando': typeof CargandoRoute
   '/fuera-de-alcance': typeof FueraDeAlcanceRoute
   '/pasaporte': typeof PasaporteRoute
   '/respuesta': typeof RespuestaRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cargando': typeof CargandoRoute
   '/fuera-de-alcance': typeof FueraDeAlcanceRoute
   '/pasaporte': typeof PasaporteRoute
   '/respuesta': typeof RespuestaRoute
@@ -76,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cargando'
     | '/fuera-de-alcance'
     | '/pasaporte'
     | '/respuesta'
@@ -84,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cargando'
     | '/fuera-de-alcance'
     | '/pasaporte'
     | '/respuesta'
@@ -92,6 +103,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/cargando'
     | '/fuera-de-alcance'
     | '/pasaporte'
     | '/respuesta'
@@ -101,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CargandoRoute: typeof CargandoRoute
   FueraDeAlcanceRoute: typeof FueraDeAlcanceRoute
   PasaporteRoute: typeof PasaporteRoute
   RespuestaRoute: typeof RespuestaRoute
@@ -115,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cargando': {
+      id: '/cargando'
+      path: '/cargando'
+      fullPath: '/cargando'
+      preLoaderRoute: typeof CargandoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fuera-de-alcance': {
@@ -157,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CargandoRoute: CargandoRoute,
   FueraDeAlcanceRoute: FueraDeAlcanceRoute,
   PasaporteRoute: PasaporteRoute,
   RespuestaRoute: RespuestaRoute,

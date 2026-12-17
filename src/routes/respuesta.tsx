@@ -35,7 +35,7 @@ function Respuesta() {
   return (
     <>
       <StepHeading
-        step="Paso 2 · Respuesta y fuente"
+        step="Paso 3 · Respuesta y fuente"
         title="Respuesta corta, con su fuente"
         hint="Máximo tres viñetas y una línea final que dice de dónde sale la información."
       />

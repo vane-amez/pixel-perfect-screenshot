@@ -4,7 +4,7 @@ import { buttonGhost, StepHeading } from "@/components/assistant";
 import { pageHead, readText } from "@/lib/page-head";
 
 const TL_CONTACT = {
-  name: "Team Leader del clan Van Rossum",
+  name: "Robinson Cortés · Team Leader del clan Van Rossum",
   channels: [
     { name: "Discord", detail: "Escríbele por el Discord del clan." },
     {
@@ -35,7 +35,7 @@ function SalidaTl() {
   return (
     <>
       <StepHeading
-        step="Paso 5 · Salida al TL"
+        step="Paso 6 · Salida al TL"
         title="Te paso con una persona"
         hint="El asistente se hace a un lado y deja tu duda lista para el Team Leader."
       />

@@ -93,7 +93,7 @@ function Pasaporte() {
   return (
     <>
       <StepHeading
-        step="Paso 6 · Pasaporte"
+        step="Documentación del prototipo"
         title="Pasaporte del prototipo"
         hint="La ficha del asistente, semana a semana: qué es, cómo cubre sus límites y con qué prompt trabaja."
       />
