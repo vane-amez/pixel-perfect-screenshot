@@ -12,10 +12,16 @@ export async function requestCompletion(messages: ChatMessage[]): Promise<ChatRe
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "openai/gpt-4o-mini",
+        // Modelos gratuitos de OpenRouter: si el primero falla, OpenRouter prueba el siguiente.
+        models: [
+          "google/gemma-4-31b-it:free",
+          "z-ai/glm-5.3:free",
+          "nvidia/nemotron-3.5-lightning:free",
+        ],
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...safeHistory(messages)],
         temperature: 0,
-        max_tokens: 400,
+        max_tokens: 800,
+        reasoning: { exclude: true },
       }),
       signal: AbortSignal.timeout(30000),
     });
